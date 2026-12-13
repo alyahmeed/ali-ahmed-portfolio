@@ -14,12 +14,15 @@ export default function Backdrop() {
     const fine = matchMedia('(pointer: fine)').matches
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches
     if (!fine || still) return
+    const spot = el.querySelector<HTMLElement>('.spot')
+    if (!spot) return
     let frame = 0
     const onMove = (e: PointerEvent) => {
       cancelAnimationFrame(frame)
       frame = requestAnimationFrame(() => {
-        el.style.setProperty('--mx', `${e.clientX}px`)
-        el.style.setProperty('--my', `${e.clientY}px`)
+        // Moving with transform only: no repaint, just the compositor sliding the circle
+        spot.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`
+        el.classList.add('lit')
       })
     }
     window.addEventListener('pointermove', onMove, { passive: true })
