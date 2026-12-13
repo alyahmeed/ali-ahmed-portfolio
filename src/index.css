@@ -698,3 +698,9 @@ button.back{font:inherit;background:transparent;cursor:pointer}
 .dev-links{display:flex;flex-wrap:wrap;gap:10px}
 [lang=ar] .dev-title{letter-spacing:0}
 @media (max-width:860px){.dev{grid-template-columns:1fr;gap:20px}}
+
+/* Video editing: vertical reels, four across; the play mark sits over the shelf cover */
+.cv-grid.reels{columns:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0 18px}
+.cv-grid.reels .item-media img{aspect-ratio:9/16;object-fit:cover}
+.m-video.m-play{background:transparent}
+.m-video.m-play .pl{width:30%;box-shadow:0 6px 20px rgba(0,0,0,.35)}

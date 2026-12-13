@@ -1,4 +1,4 @@
-import { devProjects, projects } from '../../data/portfolio'
+import { devProjects, projects, videos } from '../../data/portfolio'
 import type { BookKey, ShelfKey } from '../../data/portfolio'
 import type { Dict } from '../../i18n/translations'
 
@@ -8,7 +8,7 @@ export type Item = { src?: string; video?: string; poster?: string; title: strin
 export function shelf(key: ShelfKey, t: Dict) {
   const items: Item[] =
     key === 'editing'
-      ? [] // videos still live on Google Drive — the page shows the "on its way" state
+      ? videos.map((v) => ({ video: v.video, poster: v.poster, title: t.videos[v.id as keyof typeof t.videos].title, client: t.videos[v.id as keyof typeof t.videos].client }))
       : key === 'web'
       ? devProjects.map((d) => ({ src: d.image, title: t.dev[d.id].title, client: d.stack.join(' · '), ar: 1440 / 900 }))
       : projects
@@ -21,7 +21,7 @@ export function shelf(key: ShelfKey, t: Dict) {
   const fill = (s: string) => s.replace('{c}', String(clients)).replace('{n}', String(items.length))
 
   const meta = {
-    editing: { title: t.shelves.videoTitle, ext: t.shelves.videoSoon, wide: false },
+    editing: { title: t.shelves.videoTitle, ext: fill(t.shelves.videoCount), wide: false },
     social: { title: t.shelves.socialTitle, ext: fill(t.shelves.socialCount), wide: false },
     men: { title: t.shelves.menTitle, ext: fill(t.shelves.menMeta), wide: false },
     certs: { title: t.shelves.certsTitle, ext: fill(t.shelves.certsMeta), wide: true },

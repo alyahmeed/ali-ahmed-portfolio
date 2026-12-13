@@ -793,3 +793,9 @@ export const devProjects = [
     repo: 'https://github.com/alyahmeed/foodie-depi',
   },
 ]
+
+/** Video editing page: compressed 720p MP4s with a cover frame each. Titles live in translations (t.videos). */
+export const videos = Array.from({ length: 10 }, (_, i) => {
+  const n = String(i + 1).padStart(2, '0')
+  return { id: i + 1, video: `assets/video-${n}.mp4`, poster: `assets/video-${n}.webp` }
+})

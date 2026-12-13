@@ -91,7 +91,7 @@ export default function CatView({ k }: { k: ShelfKey }) {
       <div className="item-media">
         {it.video ? (
           <>
-            <video muted loop playsInline autoPlay preload="metadata" poster={it.poster} src={it.video}></video>
+            <img src={it.poster} alt={`${it.title} — ${it.client}`} loading="lazy" width={540} height={960} />
             <span className="play-badge">{t.catview.playSound}</span>
           </>
         ) : (
@@ -178,7 +178,7 @@ export default function CatView({ k }: { k: ShelfKey }) {
           </section>
         ))
       ) : (
-        <div className={'cv-grid' + (s.wide ? ' wide' : '')}>{s.items.map((it, i) => card(it, i))}</div>
+        <div className={'cv-grid' + (s.wide ? ' wide' : '') + (k === 'editing' ? ' reels' : '')}>{s.items.map((it, i) => card(it, i))}</div>
       )}
       {open !== null && n > 0 && <Lightbox items={s.items} index={open} onClose={close} onGo={go} />}
     </section>

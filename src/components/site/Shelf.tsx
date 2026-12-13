@@ -59,12 +59,11 @@ export default function Shelf() {
           color="var(--ink)"
           deck={
             <>
-              <Layer l="l1" ar="9/16" />
-              <Layer l="l2" ar="9/16" />
-              <Layer l="l3" ar="9/16">
-                <span className="m m-video">
+              <Layer l="l1" ar="9/16" img="assets/video-09.webp" />
+              <Layer l="l2" ar="9/16" img="assets/video-03.webp" />
+              <Layer l="l3" ar="9/16" img="assets/video-01.webp">
+                <span className="m m-video m-play">
                   <i className="pl"></i>
-                  <i className="tl"></i>
                 </span>
               </Layer>
             </>
