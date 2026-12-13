@@ -107,6 +107,8 @@ export const en = {
   fbReels: {
     eyebrow: 'Most watched on Facebook',
     total: 'views across {n} reels',
+    organic: 'Organic reach, no paid ads',
+    player: 'Facebook video',
     views: 'views',
     reactions: 'reactions',
     watch: 'Watch on Facebook',
@@ -455,6 +457,8 @@ export const ar: Dict = {
   fbReels: {
     eyebrow: 'الأعلى مشاهدة على فيسبوك',
     total: 'مشاهدة على {n} ريلز',
+    organic: 'نتائج طبيعية بدون إعلانات ممولة',
+    player: 'فيديو فيسبوك',
     views: 'مشاهدة',
     reactions: 'تفاعل',
     watch: 'شاهد على فيسبوك',

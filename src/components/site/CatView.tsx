@@ -17,7 +17,10 @@ function ReelStats() {
   return (
     <section className="rs" aria-label={r.eyebrow}>
       <div className="rs-head">
-        <span className="mono">{r.eyebrow}</span>
+        <span className="mono">
+          {r.eyebrow}
+          <span className="rs-organic">{r.organic}</span>
+        </span>
         <p>
           <strong>{fmt.format(total)}</strong> {r.total.replace('{n}', String(fbReels.length))}
         </p>
@@ -25,6 +28,15 @@ function ReelStats() {
       <ol className="rs-list">
         {fbReels.map((x, i) => (
           <li key={x.id}>
+            <div className="rs-embed">
+              <iframe
+                src={`https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(x.url)}&show_text=false&width=360`}
+                title={`${r.player}: ${r.items[x.id]}`}
+                loading="lazy"
+                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                allowFullScreen
+              ></iframe>
+            </div>
             <a className="rs-card" href={x.url} target="_blank" rel="noopener">
               <span className="rs-rank mono">{pad(i + 1)}</span>
               <span className="rs-views">
