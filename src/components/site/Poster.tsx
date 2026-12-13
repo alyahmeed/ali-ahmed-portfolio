@@ -13,7 +13,7 @@ export default function Poster() {
         <span>{h.locationYear}</span>
       </div>
       <h1>
-        {h.firstName}
+        <span className="first">{h.firstName}</span>
         <span className="me">
           <img src="assets/me.jpg" alt={h.photoLabel} width={1000} height={1277} />
           <span className="sticker">{h.bubble}</span>
