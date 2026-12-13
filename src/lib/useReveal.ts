@@ -15,7 +15,6 @@ const TARGETS = [
   '.cv-grid > .item',
   '.cv-row > .item',
   '.dev',
-  '.foot',
 ].join(',')
 
 /**
@@ -34,7 +33,7 @@ export function useReveal(key: unknown) {
           }
         }
       },
-      { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+      { rootMargin: '0px', threshold: 0 },
     )
     document.querySelectorAll<HTMLElement>(TARGETS).forEach((el) => {
       if (el.classList.contains('in')) return
@@ -43,6 +42,16 @@ export function useReveal(key: unknown) {
       el.classList.add('rv')
       io.observe(el)
     })
-    return () => io.disconnect()
+    // Safety net: when the page is scrolled to the end, show everything still waiting
+    const onScroll = () => {
+      if (window.scrollY + window.innerHeight < document.documentElement.scrollHeight - 2) return
+      document.querySelectorAll('.rv:not(.in)').forEach((el) => el.classList.add('in'))
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    onScroll()
+    return () => {
+      io.disconnect()
+      window.removeEventListener('scroll', onScroll)
+    }
   }, [key])
 }
