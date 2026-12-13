@@ -704,6 +704,3 @@ button.back{font:inherit;background:transparent;cursor:pointer}
 .cv-grid.reels .item-media img{aspect-ratio:9/16;object-fit:cover}
 .m-video.m-play{background:transparent}
 .m-video.m-play .pl{width:30%;box-shadow:0 6px 20px rgba(0,0,0,.35)}
-
-/* Name on two lines: first name, then the photo pill and the last name */
-h1 .first{display:block}
