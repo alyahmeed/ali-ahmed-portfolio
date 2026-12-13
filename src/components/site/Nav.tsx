@@ -6,11 +6,7 @@ export default function Nav() {
   return (
     <header className="nav">
       <a className="logo" href="#" aria-label={`${t.header.brand}, home`}>
-        <span className="logo-mark" aria-hidden="true">
-          <i></i>
-          <i></i>
-          <i></i>
-        </span>
+        <span className="logo-mark" aria-hidden="true"></span>
         {t.header.brand}
       </a>
       <ul className="nav-links">
