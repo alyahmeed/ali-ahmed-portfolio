@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from 'react'
 import { useLocale } from '../../i18n/LocaleContext'
 import { shelf } from './shelves'
 import type { ShelfKey } from '../../data/portfolio'
+import { small } from '../../lib/small'
 
 type Css = CSSProperties & Record<`--${string}`, string>
 
@@ -10,7 +11,7 @@ function Layer({ l, ar, img, height, children }: { l: string; ar: string; img?: 
   if (height) style.height = height
   return (
     <span className={`layer ${l}`} style={style}>
-      {img && <img className="thumb-img" src={img} alt="" loading="lazy" />}
+      {img && <img className="thumb-img" src={small(img)} alt="" loading="lazy" decoding="async" />}
       {children}
     </span>
   )

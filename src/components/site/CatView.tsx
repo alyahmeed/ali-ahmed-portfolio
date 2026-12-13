@@ -5,6 +5,7 @@ import type { ShelfKey } from '../../data/portfolio'
 import { useLocale } from '../../i18n/LocaleContext'
 import { shelf } from './shelves'
 import type { Item } from './shelves'
+import { small, PHONE } from '../../lib/small'
 
 const pad = (n: number) => String(n).padStart(2, '0')
 
@@ -147,14 +148,17 @@ export default function CatView({ k }: { k: ShelfKey }) {
             <span className="play-badge">{t.catview.playSound}</span>
           </>
         ) : (
-          <img
-            src={it.src}
-            alt={`${it.title} — ${it.client}`}
-            loading="lazy"
-            decoding="async"
-            width={1000}
-            height={it.ar ? Math.round(1000 / it.ar) : undefined}
-          />
+          <picture>
+            <source media={PHONE} srcSet={small(it.src!)} />
+            <img
+              src={it.src}
+              alt={`${it.title} — ${it.client}`}
+              loading="lazy"
+              decoding="async"
+              width={1000}
+              height={it.ar ? Math.round(1000 / it.ar) : undefined}
+            />
+          </picture>
         )}
       </div>
       <div className="item-cap">
@@ -205,7 +209,10 @@ export default function CatView({ k }: { k: ShelfKey }) {
           {devProjects.map((d) => (
             <article className="dev" key={d.id}>
               <a className="dev-shot" href={d.live} target="_blank" rel="noopener">
-                <img src={d.image} alt={t.dev[d.id].title} loading="lazy" width={1440} height={900} />
+                <picture>
+                  <source media={PHONE} srcSet={small(d.image)} />
+                  <img src={d.image} alt={t.dev[d.id].title} loading="lazy" width={1440} height={900} />
+                </picture>
               </a>
               <div className="dev-body">
                 <h2 className="dev-title">{t.dev[d.id].title}</h2>

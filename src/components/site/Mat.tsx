@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { projects } from '../../data/portfolio'
 import { useLocale } from '../../i18n/LocaleContext'
+import { small } from '../../lib/small'
 
 type Work = { src: string; ratio: string; shape: string; cat: string; title: string; client: string; go: string }
 
@@ -46,7 +47,7 @@ export default function Mat() {
 
     const preload = (i: number) => {
       const w = works[i % works.length]
-      if (w) new Image().src = w.src
+      if (w) new Image().src = small(w.src)
     }
 
     const MAX = 6
@@ -83,7 +84,7 @@ export default function Mat() {
           if (e.animationName === 'land') el.classList.add('landed')
         })
       el.innerHTML =
-        '<div class="shot" style="aspect-ratio:' + w.ratio + '"><img src="' + esc(w.src) +
+        '<div class="shot" style="aspect-ratio:' + w.ratio + '"><img src="' + esc(small(w.src)) +
         '" alt="' + esc(w.title + ' — ' + w.client) + '" decoding="async"></div>' +
         '<div class="card-label">' + esc(w.cat) + '</div>'
       el.setAttribute('aria-label', w.cat + ': ' + w.title + ', ' + w.client)

@@ -15,7 +15,7 @@ export default function Poster() {
       <h1>
         {h.firstName}
         <span className="me">
-          <img src="assets/me.jpg" alt={h.photoLabel} width={1000} height={1277} />
+          <img src="assets/me-sm.webp" alt={h.photoLabel} width={720} height={919} />
           <span className="sticker">{h.bubble}</span>
         </span>
         {h.lastName}
