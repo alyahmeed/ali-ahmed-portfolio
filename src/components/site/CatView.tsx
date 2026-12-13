@@ -136,7 +136,7 @@ export default function CatView({ k }: { k: ShelfKey }) {
     <button
       className="item"
       type="button"
-      key={i}
+      key={it.video ?? it.src ?? i}
       onClick={() => setOpen(i)}
       style={row && it.ar ? ({ flex: `${it.ar} 1 ${Math.round(it.ar * 260)}px`, '--ar': it.ar } as CSSProperties) : undefined}
     >
@@ -147,7 +147,14 @@ export default function CatView({ k }: { k: ShelfKey }) {
             <span className="play-badge">{t.catview.playSound}</span>
           </>
         ) : (
-          <img src={it.src} alt={`${it.title} — ${it.client}`} loading="lazy" />
+          <img
+            src={it.src}
+            alt={`${it.title} — ${it.client}`}
+            loading="lazy"
+            decoding="async"
+            width={1000}
+            height={it.ar ? Math.round(1000 / it.ar) : undefined}
+          />
         )}
       </div>
       <div className="item-cap">

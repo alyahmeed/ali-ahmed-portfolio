@@ -542,7 +542,7 @@ h1{
 .item{break-inside:avoid;margin:0 0 22px;display:block;width:100%;padding:0;border:0;background:none;text-align:left;cursor:zoom-in;color:inherit;font:inherit}
 .item:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:12px}
 .item-media{border-radius:12px;overflow:hidden;background:var(--tile);position:relative}
-.item-media img,.item-media video{width:100%;display:block;transition:transform .5s cubic-bezier(.2,.8,.3,1)}
+.item-media img,.item-media video{width:100%;height:auto;display:block;transition:transform .5s cubic-bezier(.2,.8,.3,1)}
 .item:hover .item-media img,.item:hover .item-media video{transform:scale(1.03)}
 .play-badge{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:6px;font:500 11px/1 var(--f-mono);text-transform:uppercase;letter-spacing:.05em;background:rgba(0,0,0,.6);color:#fff;padding:7px 10px;border-radius:999px}
 .play-badge::before{content:"";border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent #fff}

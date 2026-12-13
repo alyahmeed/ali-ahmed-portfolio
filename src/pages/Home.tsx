@@ -34,7 +34,7 @@ export default function Home() {
       <Backdrop />
       <Nav />
       {cat ? (
-        <CatView k={cat} />
+        <CatView key={cat} k={cat} />
       ) : (
         <>
           <Poster />
