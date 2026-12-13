@@ -799,3 +799,11 @@ export const videos = Array.from({ length: 10 }, (_, i) => {
   const n = String(i + 1).padStart(2, '0')
   return { id: i + 1, video: `assets/video-${n}.mp4`, poster: `assets/video-${n}.webp` }
 })
+
+/** Most-watched reels on Facebook (numbers as Facebook showed them, Dec 2026). Titles live in translations (t.reels). */
+export const fbReels = [
+  { id: 'kuttab' as const, views: 1_100_000, reactions: 16_000, url: 'https://www.facebook.com/reel/1452153303393128/' },
+  { id: 'forget' as const, views: 37_000, reactions: 1_400, url: 'https://www.facebook.com/reel/2371650966977912/' },
+  { id: 'envy' as const, views: 34_000, reactions: 777, url: 'https://www.facebook.com/reel/28618890124408067/' },
+  { id: 'gift' as const, views: 16_000, reactions: 312, url: 'https://www.facebook.com/reel/1078351755185552/' },
+]

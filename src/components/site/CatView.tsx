@@ -1,12 +1,52 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
-import { bookOrder, devProjects, shelfOrder, whatsappHref } from '../../data/portfolio'
+import { bookOrder, devProjects, fbReels, shelfOrder, whatsappHref } from '../../data/portfolio'
 import type { ShelfKey } from '../../data/portfolio'
 import { useLocale } from '../../i18n/LocaleContext'
 import { shelf } from './shelves'
 import type { Item } from './shelves'
 
 const pad = (n: number) => String(n).padStart(2, '0')
+
+/** Video page: a small stats strip for the most-watched Facebook reels. */
+function ReelStats() {
+  const { t, locale } = useLocale()
+  const r = t.fbReels
+  const fmt = new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: 1 })
+  const total = fbReels.reduce((a, x) => a + x.views, 0)
+  return (
+    <section className="rs" aria-label={r.eyebrow}>
+      <div className="rs-head">
+        <span className="mono">{r.eyebrow}</span>
+        <p>
+          <strong>{fmt.format(total)}</strong> {r.total.replace('{n}', String(fbReels.length))}
+        </p>
+      </div>
+      <ol className="rs-list">
+        {fbReels.map((x, i) => (
+          <li key={x.id}>
+            <a className="rs-card" href={x.url} target="_blank" rel="noopener">
+              <span className="rs-rank mono">{pad(i + 1)}</span>
+              <span className="rs-views">
+                <strong>{fmt.format(x.views)}</strong>
+                <span className="mono">{r.views}</span>
+              </span>
+              <span className="rs-title">{r.items[x.id]}</span>
+              <span className="rs-foot mono">
+                <span>
+                  ♥ {fmt.format(x.reactions)} {r.reactions}
+                </span>
+                <span>
+                  {r.watch} <span className="flip">↗</span>
+                </span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )
+}
 
 function Lightbox({ items, index, onClose, onGo }: { items: Item[]; index: number; onClose: () => void; onGo: (i: number) => void }) {
   const { t } = useLocale()
@@ -130,6 +170,7 @@ export default function CatView({ k }: { k: ShelfKey }) {
           </a>
         ))}
       </nav>
+      {k === 'editing' && <ReelStats />}
       {n === 0 ? (
         <div className={'cv-grid' + (s.wide ? ' wide' : '')}>
           <div className="empty">

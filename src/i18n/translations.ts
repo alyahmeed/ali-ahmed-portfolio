@@ -104,6 +104,20 @@ export const en = {
       desc: 'Food ordering for multiple restaurants and chains, built for the DEPI React track: menus, cart, live order tracking on a map, and separate dashboards for customers, restaurant managers, chain owners and couriers.',
     },
   },
+  fbReels: {
+    eyebrow: 'Most watched on Facebook',
+    total: 'views across {n} reels',
+    views: 'views',
+    reactions: 'reactions',
+    watch: 'Watch on Facebook',
+    page: 'Al-Ferdaws Center',
+    items: {
+      kuttab: 'A student tells his sheikh he is leaving the kuttab',
+      forget: 'If you memorize the Quran and forget it',
+      envy: 'A fire that eats its owner — a talk about envy',
+      gift: 'The Companion who brought the Prophet ﷺ a gift every day',
+    },
+  },
   catview: {
     books: { nabd: 'Nabd al-Sira', majalis: 'Scientific Councils for Women', nujum: 'A Look at the Stars' },
     back: '← All work',
@@ -436,6 +450,20 @@ export const ar: Dict = {
     foodie: {
       title: 'فودي — منصة طلب طعام',
       desc: 'منصة لطلب الأكل من مطاعم وسلاسل متعددة، مشروع مسار React في مبادرة رواد مصر الرقمية (DEPI): منيو وسلة وتتبع الطلب على الخريطة، ولوحات منفصلة للعميل ومدير المطعم وصاحب السلسلة والمندوب.',
+    },
+  },
+  fbReels: {
+    eyebrow: 'الأعلى مشاهدة على فيسبوك',
+    total: 'مشاهدة على {n} ريلز',
+    views: 'مشاهدة',
+    reactions: 'تفاعل',
+    watch: 'شاهد على فيسبوك',
+    page: 'مركز الفردوس',
+    items: {
+      kuttab: 'طالب يصارح شيخه بترك الكُتّاب',
+      forget: 'لو بتحفظ القرآن وتنساه',
+      envy: 'نار تأكل صاحبها — حوار عن الحسد',
+      gift: 'صحابي كان يهدي النبي ﷺ هدية كل يوم',
     },
   },
   catview: {
