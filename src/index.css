@@ -731,3 +731,60 @@ button.back{font:inherit;background:transparent;cursor:pointer}
 .rs-organic::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
 .rs-embed{aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:var(--tile);border:1px solid var(--line)}
 .rs-embed iframe{width:100%;height:100%;border:0;display:block}
+
+/* ───────── Background & motion ─────────
+   Quiet on purpose: a fading dot grid, three slow glows in the logo colours,
+   a soft pointer light, and short ease-ins. Everything stops for reduced motion. */
+.bg-fx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;--mx:50vw;--my:-30vh}
+.bg-fx i{position:absolute;display:block}
+.bg-fx .dots{inset:0;
+  background-image:radial-gradient(color-mix(in srgb,var(--ink) 16%,transparent) 1px,transparent 1.3px);
+  background-size:24px 24px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 25%,transparent 78%);
+          mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 25%,transparent 78%)}
+.bg-fx .g{width:46vmax;height:46vmax;border-radius:50%;filter:blur(90px);opacity:.09;will-change:transform;animation:bg-drift 40s ease-in-out infinite alternate}
+.bg-fx .g1{background:var(--red);top:-22vmax;inset-inline-start:-14vmax}
+.bg-fx .g2{background:var(--green);top:18vh;inset-inline-end:-22vmax;animation-duration:52s;animation-delay:-12s}
+.bg-fx .g3{background:var(--blue);bottom:-26vmax;inset-inline-start:22vw;animation-duration:46s;animation-delay:-24s}
+.bg-fx .spot{inset:0;background:radial-gradient(520px circle at var(--mx) var(--my),color-mix(in srgb,var(--blue) 8%,transparent),transparent 65%);transition:background .2s}
+@media (prefers-color-scheme:dark){.bg-fx .g{opacity:.13}.bg-fx .dots{background-image:radial-gradient(color-mix(in srgb,var(--ink) 11%,transparent) 1px,transparent 1.3px)}}
+@keyframes bg-drift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(6vmax,4vmax,0) scale(1.08)}100%{transform:translate3d(-4vmax,7vmax,0) scale(.96)}}
+
+/* Signature: the three logo bars play like a little equaliser, once on load and on hover */
+.logo-mark i{transform-origin:50% 100%;animation:eq-in .7s cubic-bezier(.2,1.3,.4,1) both}
+.logo-mark i:nth-child(2){animation-delay:.08s}
+.logo-mark i:nth-child(3){animation-delay:.16s}
+.logo:hover .logo-mark i{animation:eq 1s ease-in-out infinite}
+.logo:hover .logo-mark i:nth-child(2){animation-delay:-.35s}
+.logo:hover .logo-mark i:nth-child(3){animation-delay:-.7s}
+@keyframes eq-in{from{transform:scaleY(.15)}to{transform:scaleY(1)}}
+@keyframes eq{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.45)}}
+
+/* Hero intro: the name rises, the photo pops, the sticker lands */
+.poster .meta-row{animation:fade-up .6s .05s both}
+.poster h1{animation:rise .9s cubic-bezier(.2,.8,.2,1) .1s both}
+.poster .me{animation:pop .7s cubic-bezier(.2,1.4,.4,1) .45s both}
+.poster .sticker{animation:land .55s cubic-bezier(.2,1.5,.4,1) .9s both}
+.poster .role{animation:fade-up .7s .35s both}
+@keyframes rise{from{opacity:0;transform:translateY(.25em)}to{opacity:1;transform:none}}
+@keyframes fade-up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
+@keyframes land{0%{opacity:0;translate:0 -14px;scale:.8}100%{opacity:1;translate:0 0;scale:1}}
+
+/* Scroll reveals (classes added by useReveal) */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.8,.2,1) var(--rv-d,0ms),transform .7s cubic-bezier(.2,.8,.2,1) var(--rv-d,0ms)}
+.rv.in{opacity:1;transform:none}
+
+/* Cards: a soft shadow on hover */
+.item-media{transition:box-shadow .35s}
+.item:hover .item-media{box-shadow:0 14px 34px -18px color-mix(in srgb,var(--ink) 55%,transparent)}
+
+@media (prefers-reduced-motion:reduce){
+  /* No movement: the glows hold still, the logo stays put, and entrances become plain fades */
+  .bg-fx .g{animation:none}
+  .logo-mark i,.logo:hover .logo-mark i{animation:none}
+  .poster .meta-row,.poster h1,.poster .role{animation:fade .8s .1s both}
+  .poster .me,.poster .sticker{animation:fade .6s .4s both}
+  .rv{transform:none;transition:opacity .8s ease var(--rv-d,0ms)}
+}
+@keyframes fade{from{opacity:0}to{opacity:1}}

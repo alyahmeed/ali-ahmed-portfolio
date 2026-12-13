@@ -8,11 +8,14 @@ import Footer from '../components/site/Footer'
 import { shelfOrder } from '../data/portfolio'
 import type { ShelfKey } from '../data/portfolio'
 import { useHash } from '../lib/useHash'
+import { useReveal } from '../lib/useReveal'
+import Backdrop from '../components/site/Backdrop'
 
 export default function Home() {
   const hash = useHash()
   const cat = (shelfOrder as readonly string[]).includes(hash) ? (hash as ShelfKey) : null
   const wasCat = useRef(false)
+  useReveal(cat)
 
   // Hash routing as in the reference: #editing / #social / #print open a category
   // page; any other hash scrolls to its section on the home page.
@@ -28,6 +31,7 @@ export default function Home() {
 
   return (
     <div className="wrap">
+      <Backdrop />
       <Nav />
       {cat ? (
         <CatView k={cat} />
