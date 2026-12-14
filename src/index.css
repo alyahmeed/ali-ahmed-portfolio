@@ -635,7 +635,7 @@ h1{
   .lede{font-size:17px}
 }
 @media (prefers-reduced-motion:reduce){
-  .card,.dot,.rec i{animation:none!important}
+  .dot,.rec i{animation:none!important}
   .card,.layer,.go{transition:none}
 }
 
@@ -792,3 +792,10 @@ button.back{font:inherit;background:transparent;cursor:pointer}
 
 /* <picture> wrappers add no box of their own; the img inside keeps its existing rules */
 .item-media picture,.dev-shot picture{display:contents}
+
+/* Reduced motion: cards fade in where they lie instead of flying in, and fade out without the blur */
+@media (prefers-reduced-motion:reduce){
+  .card{animation:card-fade .9s ease both}
+  .card.leaving{filter:none}
+}
+@keyframes card-fade{from{opacity:0}to{opacity:1}}

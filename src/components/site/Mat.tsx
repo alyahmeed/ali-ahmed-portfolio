@@ -81,7 +81,7 @@ export default function Mat() {
       if (instant) el.classList.add('landed')
       else
         el.addEventListener('animationend', (e) => {
-          if (e.animationName === 'land') el.classList.add('landed')
+          if (e.animationName === 'land' || e.animationName === 'card-fade') el.classList.add('landed')
         })
       el.innerHTML =
         '<div class="shot" style="aspect-ratio:' + w.ratio + '"><img src="' + esc(small(w.src)) +
@@ -117,8 +117,8 @@ export default function Mat() {
     }
 
     function start() {
-      if (reduce) return
-      if (!timer) timer = window.setInterval(() => add(false), DELAY)
+      // With reduced motion the pile still changes, just slower and by fading (see the CSS); the glitch stays off
+      if (!timer) timer = window.setInterval(() => add(false), reduce ? DELAY * 3 : DELAY)
       if (!tcTimer) tcTimer = window.setInterval(tick, 40)
     }
     function stop() {
