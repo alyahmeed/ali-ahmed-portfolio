@@ -799,3 +799,25 @@ button.back{font:inherit;background:transparent;cursor:pointer}
   .card.leaving{filter:none}
 }
 @keyframes card-fade{from{opacity:0}to{opacity:1}}
+
+/* Custom pointer (mouse only; Cursor.tsx turns it on). White with "difference" blending reads on light, dark and photos alike. */
+.cur{position:fixed;top:0;left:0;z-index:1000001;pointer-events:none;opacity:0;transition:opacity .25s;will-change:transform}
+html.cur-on .cur{opacity:1}
+html.has-cursor,html.has-cursor *{cursor:none!important}
+html.has-cursor :is(input,textarea,select,[contenteditable]){cursor:text!important}
+.cur-dot{width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:#fff;mix-blend-mode:difference;transition:opacity .25s,width .2s,height .2s,margin .2s}
+.cur-ring{width:26px;height:26px;margin:-13px 0 0 -13px;mix-blend-mode:difference}
+.cur-ring i{position:absolute;inset:0;border-radius:50%;border:1.2px solid #fff;transition:transform .35s cubic-bezier(.2,.8,.2,1),background-color .25s,border-color .25s,opacity .25s}
+.cur-label{position:absolute;inset:0;display:grid;place-items:center;font:600 10.5px/1 var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--paper);white-space:nowrap;opacity:0;transform:scale(.6);transition:opacity .2s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.cur-ring.is-link i{transform:scale(1.45);background:rgba(255,255,255,.1)}
+.cur-dot.is-link{width:4px;height:4px;margin:-2px 0 0 -2px}
+.cur-ring.is-work{mix-blend-mode:normal}
+.cur-ring.is-work i{transform:scale(2.5);background:var(--ink);border-color:var(--ink);box-shadow:0 4px 18px rgba(0,0,0,.22)}
+.cur-ring.is-work .cur-label{opacity:1;transform:none}
+html.cur-on .cur-dot.is-work,html.cur-on .cur.is-text{opacity:0}
+html.cur-down .cur-ring i{transform:scale(.8)}
+html.cur-down .cur-ring.is-link i{transform:scale(1.25)}
+html.cur-down .cur-ring.is-work i{transform:scale(2.3)}
+/* Reduced motion: no trailing ring, only the dot; the ring appears on links and work without growing */
+html.cur-still .cur-ring:not(.is-link):not(.is-work) i{opacity:0}
+@media (prefers-reduced-motion:reduce){.cur-ring i,.cur-label,.cur-dot{transition:opacity .2s}}

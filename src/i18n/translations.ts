@@ -104,6 +104,7 @@ export const en = {
       desc: 'Food ordering for multiple restaurants and chains, built for the DEPI React track: menus, cart, live order tracking on a map, and separate dashboards for customers, restaurant managers, chain owners and couriers.',
     },
   },
+  cursor: { view: 'View', play: 'Play', open: 'Open', visit: 'Visit' },
   fbReels: {
     eyebrow: 'Most watched on Facebook',
     total: 'views across {n} reels',
@@ -454,6 +455,7 @@ export const ar: Dict = {
       desc: 'منصة لطلب الأكل من مطاعم وسلاسل متعددة، مشروع مسار React في مبادرة رواد مصر الرقمية (DEPI): منيو وسلة وتتبع الطلب على الخريطة، ولوحات منفصلة للعميل ومدير المطعم وصاحب السلسلة والمندوب.',
     },
   },
+  cursor: { view: 'شوف', play: 'شغّل', open: 'افتح', visit: 'زور' },
   fbReels: {
     eyebrow: 'الأعلى مشاهدة على فيسبوك',
     total: 'مشاهدة على {n} ريلز',

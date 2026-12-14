@@ -10,6 +10,7 @@ import type { ShelfKey } from '../data/portfolio'
 import { useHash } from '../lib/useHash'
 import { useReveal } from '../lib/useReveal'
 import Backdrop from '../components/site/Backdrop'
+import Cursor from '../components/site/Cursor'
 
 export default function Home() {
   const hash = useHash()
@@ -43,6 +44,7 @@ export default function Home() {
         </>
       )}
       <Footer />
+      <Cursor />
     </div>
   )
 }
