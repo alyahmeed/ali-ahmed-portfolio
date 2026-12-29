@@ -89,6 +89,8 @@ export const en = {
     socialCount: '{c} clients, {n} designs',
     videoSoon: 'Reels, promos, episodes — soon',
     videoCount: '{c} client, {n} reels',
+    aiTitle: 'AI videos',
+    aiMeta: '{n} films, built with AI',
     menTitle: 'Great Men',
     menMeta: 'A series, {n} designs',
     certsTitle: 'Certificates',
@@ -138,6 +140,7 @@ export const en = {
     next: 'Next',
     blurbs: {
       editing: 'Reels, promos and full episodes, cut for retention with motion captions and clean pacing.',
+      ai: 'Films I direct and build with AI: the idea, the script and the review are mine, and the scenes are made in code.',
       social: 'Campaign posts and series built to stop the scroll.',
       men: 'A series on the great Companions: one title, one story, one scene for each of them.',
       certs: 'Certificates of appreciation, Quran memorization and excellence, laid out with Arabic calligraphy and prepared for print.',
@@ -276,6 +279,28 @@ export const en = {
     theme: 'Theme',
     light: 'Light',
     dark: 'Dark',
+  },
+  aiFilms: {
+    thawab: {
+      title: 'Thawab Harvest 2026',
+      client: 'Thawab Foundation',
+      desc: 'A full year of charity work told as a real newspaper: the camera moves in on each story, the pages turn, and the narration keeps pace.',
+    },
+    digilians: {
+      title: 'Digilians: registration is open',
+      client: 'Sohag University',
+      desc: 'A registration film set in one 3D world with a single moving camera. The orange ball is the student, travelling through every step.',
+    },
+    liabih: {
+      title: 'To His Father',
+      client: 'Dr. Salah Abu Muslim',
+      desc: 'A reel on one word from Surat Yusuf: real footage, with drawn scenes that bring the meaning of the verses to life.',
+    },
+    bowling: {
+      title: 'Bowling 3D',
+      client: 'Game trailer',
+      desc: 'A trailer for a 3D bowling game in C++ and OpenGL. The real game runs inside the scenes, with titles and motion built around it.',
+    },
   },
   videos: {
     1: { title: 'Subhan Allah wa Bihamdih', client: 'Dr. Salah Abu Muslim' },
@@ -440,6 +465,8 @@ export const ar: Dict = {
     socialCount: '{c} عميل، {n} تصميم',
     videoSoon: 'ريلز، برومو، حلقات — قريباً',
     videoCount: '{c} عميل، {n} فيديو',
+    aiTitle: 'فيديوهات بالـ AI',
+    aiMeta: '{n} فيديوهات معمولة بالـ AI',
     menTitle: 'رجال عظام',
     menMeta: 'سلسلة، {n} تصميمات',
     certsTitle: 'شهادات التقدير',
@@ -489,6 +516,7 @@ export const ar: Dict = {
     next: 'التالي',
     blurbs: {
       editing: 'ريلز وبروموهات وحلقات كاملة، متقطّعة عشان تشد المشاهد بحركة وكابشن وإيقاع نظيف.',
+      ai: 'فيديوهات بخرجها وبعملها بالـ AI: الفكرة والسكريبت والمراجعة مني، والمشاهد متنفذة بالكود.',
       social: 'منشورات وسلاسل وحملات معمولة عشان توقف التصفح.',
       men: 'سلسلة عن عظماء الصحابة: لكل واحد منهم لقب وقصة ومشهد.',
       certs: 'شهادات شكر وتقدير وحفظ قرآن وتفوق، بخط عربي وتنسيق جاهز للطباعة.',
@@ -625,6 +653,28 @@ export const ar: Dict = {
     theme: 'الثيم',
     light: 'فاتح',
     dark: 'غامق',
+  },
+  aiFilms: {
+    thawab: {
+      title: 'حصاد ثواب 2026',
+      client: 'مؤسسة ثواب',
+      desc: 'حصاد سنة كاملة من الخير على شكل جورنال حقيقي: الكاميرا بتقرّب من كل خبر، والصفحات بتتقلب، والتعليق الصوتي ماشي مع الصورة.',
+    },
+    digilians: {
+      title: 'الرواد الرقميون: باب التسجيل مفتوح',
+      client: 'جامعة سوهاج',
+      desc: 'إعلان التسجيل في عالم 3D واحد بكاميرا واحدة متحركة. الكورة البرتقالي هي الطالب، ماشية معاه خطوة بخطوة.',
+    },
+    liabih: {
+      title: 'لأبيه',
+      client: 'د. صلاح أبو مسلم',
+      desc: 'ريلز عن كلمة واحدة من سورة يوسف: تصوير حقيقي، ومعاه مشاهد مرسومة بتقرّب معنى الآيات.',
+    },
+    bowling: {
+      title: 'Bowling 3D',
+      client: 'إعلان لعبة',
+      desc: 'إعلان للعبة بولينج 3D مكتوبة بـ \u2066C++\u2069 و OpenGL. اللعبة نفسها شغالة جوه المشاهد، والعناوين والحركة متركّبة حواليها.',
+    },
   },
   videos: {
     1: { title: 'سبحان الله وبحمده', client: 'د. صلاح أبو مسلم' },

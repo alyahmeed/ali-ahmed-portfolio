@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
-import { bookOrder, devProjects, fbReels, shelfOrder, whatsappHref } from '../../data/portfolio'
+import { aiFilms, bookOrder, devProjects, fbReels, shelfOrder, whatsappHref } from '../../data/portfolio'
 import type { ShelfKey } from '../../data/portfolio'
 import { useLocale } from '../../i18n/LocaleContext'
 import { shelf } from './shelves'
@@ -204,6 +204,34 @@ export default function CatView({ k }: { k: ShelfKey }) {
             </a>
           </div>
         </div>
+      ) : k === 'ai' ? (
+        <div className="dev-list">
+          {aiFilms.map((f, i) => (
+            <article className={f.ar < 1 ? 'dev film tall' : 'dev film'} key={f.id}>
+              <button className="item" type="button" onClick={() => setOpen(i)}>
+                <div className="item-media">
+                  <picture>
+                    <source media={PHONE} srcSet={small(f.poster)} />
+                    <img src={f.poster} alt={t.aiFilms[f.id].title} loading="lazy" width={f.ar < 1 ? 720 : 1280} height={f.ar < 1 ? 1280 : 720} />
+                  </picture>
+                  <span className="play-badge">{t.catview.playSound}</span>
+                </div>
+              </button>
+              <div className="dev-body">
+                <p className="film-meta mono">
+                  {t.aiFilms[f.id].client} · <bdi>{f.time}</bdi>
+                </p>
+                <h2 className="dev-title">{t.aiFilms[f.id].title}</h2>
+                <p className="dev-desc">{t.aiFilms[f.id].desc}</p>
+                <ul className="dev-stack mono">
+                  {f.stack.map((x) => (
+                    <li key={x} dir="ltr">{x}</li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          ))}
+        </div>
       ) : k === 'web' ? (
         <div className="dev-list">
           {devProjects.map((d) => (
@@ -219,7 +247,7 @@ export default function CatView({ k }: { k: ShelfKey }) {
                 <p className="dev-desc">{t.dev[d.id].desc}</p>
                 <ul className="dev-stack mono">
                   {d.stack.map((x) => (
-                    <li key={x}>{x}</li>
+                    <li key={x} dir="ltr">{x}</li>
                   ))}
                 </ul>
                 <div className="dev-links">

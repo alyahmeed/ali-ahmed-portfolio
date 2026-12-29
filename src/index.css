@@ -611,7 +611,8 @@ h1{
 
 @media (max-width:900px){
   .logos{gap:8px}
-  .cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;grid-auto-flow:dense}
+  .cat.wide:last-child{grid-column:auto}
   .deck{height:clamp(170px,40vw,240px)}
 }
 @media (max-width:480px){
@@ -821,3 +822,11 @@ html.cur-down .cur-ring.is-work i{transform:scale(2.3)}
 /* Reduced motion: no trailing ring, only the dot; the ring appears on links and work without growing */
 html.cur-still .cur-ring:not(.is-link):not(.is-work) i{opacity:0}
 @media (prefers-reduced-motion:reduce){.cur-ring i,.cur-label,.cur-dot{transition:opacity .2s}}
+
+/* AI videos page: the web-project rows with a playable cover; the vertical film keeps its phone shape */
+.film .item{margin:0}
+.film .item-media{border:1px solid var(--line)}
+.film.tall .item-media{width:min(100%,320px);margin-inline:auto}
+.film-meta{color:var(--muted);margin:0 0 12px}
+/* landscape covers on the shelf: keep the play button the size it has on the reels card */
+.cat.wide .m-play .pl{width:34px;height:34px}

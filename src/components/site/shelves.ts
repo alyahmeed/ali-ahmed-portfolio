@@ -1,4 +1,4 @@
-import { devProjects, projects, videos } from '../../data/portfolio'
+import { aiFilms, devProjects, projects, videos } from '../../data/portfolio'
 import type { BookKey, ShelfKey } from '../../data/portfolio'
 import type { Dict } from '../../i18n/translations'
 
@@ -9,6 +9,8 @@ export function shelf(key: ShelfKey, t: Dict) {
   const items: Item[] =
     key === 'editing'
       ? videos.map((v) => ({ video: v.video, poster: v.poster, title: t.videos[v.id as keyof typeof t.videos].title, client: t.videos[v.id as keyof typeof t.videos].client }))
+      : key === 'ai'
+      ? aiFilms.map((f) => ({ video: f.video, poster: f.poster, title: t.aiFilms[f.id].title, client: t.aiFilms[f.id].client, ar: f.ar }))
       : key === 'web'
       ? devProjects.map((d) => ({ src: d.image, title: t.dev[d.id].title, client: d.stack.join(' · '), ar: 1440 / 900 }))
       : projects
@@ -22,6 +24,7 @@ export function shelf(key: ShelfKey, t: Dict) {
 
   const meta = {
     editing: { title: t.shelves.videoTitle, ext: fill(t.shelves.videoCount), wide: false },
+    ai: { title: t.shelves.aiTitle, ext: fill(t.shelves.aiMeta), wide: true },
     social: { title: t.shelves.socialTitle, ext: fill(t.shelves.socialCount), wide: false },
     men: { title: t.shelves.menTitle, ext: fill(t.shelves.menMeta), wide: false },
     certs: { title: t.shelves.certsTitle, ext: fill(t.shelves.certsMeta), wide: true },

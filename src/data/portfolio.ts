@@ -667,8 +667,8 @@ export const navLinks = [
 /** WhatsApp link used by every "let's talk" button. */
 export const whatsappHref = 'https://wa.me/201153349092'
 
-/** Category pages, in the order of the shelf and the tabs (hash routes: #editing, #social, #men, #certs, #print, #web). */
-export const shelfOrder = ['editing', 'social', 'men', 'certs', 'print', 'web'] as const
+/** Category pages, in the order of the shelf and the tabs (hash routes: #editing, #ai, #social, #men, #certs, #print, #web). */
+export const shelfOrder = ['editing', 'ai', 'social', 'men', 'certs', 'print', 'web'] as const
 export type ShelfKey = (typeof shelfOrder)[number]
 
 export const brandsList = [
@@ -799,6 +799,14 @@ export const videos = Array.from({ length: 10 }, (_, i) => {
   const n = String(i + 1).padStart(2, '0')
   return { id: i + 1, video: `assets/video-${n}.mp4`, poster: `assets/video-${n}.webp` }
 })
+
+/** AI videos page: films built in code with Claude, 720p copies. Text lives in translations (t.aiFilms). */
+export const aiFilms = [
+  { id: 'thawab' as const, time: '2:14', ar: 16 / 9, stack: ['Claude Code', 'Three.js', 'ElevenLabs'] },
+  { id: 'digilians' as const, time: '2:03', ar: 16 / 9, stack: ['Claude Code', 'Three.js', 'ElevenLabs'] },
+  { id: 'liabih' as const, time: '0:48', ar: 9 / 16, stack: ['Claude Code', 'HTML / CSS', 'Premiere Pro'] },
+  { id: 'bowling' as const, time: '0:40', ar: 16 / 9, stack: ['Claude Code', 'C++', 'OpenGL'] },
+].map((f) => ({ ...f, video: `assets/ai-${f.id}.mp4`, poster: `assets/ai-${f.id}.webp` }))
 
 /** Most-watched reels on Facebook (numbers as Facebook showed them, Dec 2026). Titles live in translations (t.reels). */
 export const fbReels = [

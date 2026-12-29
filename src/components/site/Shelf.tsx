@@ -71,6 +71,22 @@ export default function Shelf() {
           }
         />
         <Cat
+          k="ai"
+          wide
+          color="var(--red)"
+          deck={
+            <>
+              <Layer l="l1" ar="16/9" height="62%" img="assets/ai-bowling.webp" />
+              <Layer l="l2" ar="16/9" height="62%" img="assets/ai-digilians.webp" />
+              <Layer l="l3" ar="16/9" height="62%" img="assets/ai-thawab.webp">
+                <span className="m m-video m-play">
+                  <i className="pl"></i>
+                </span>
+              </Layer>
+            </>
+          }
+        />
+        <Cat
           k="social"
           color="var(--blue)"
           deck={
@@ -116,6 +132,7 @@ export default function Shelf() {
         />
         <Cat
           k="web"
+          wide
           color="var(--green)"
           deck={
             <>
